@@ -1,15 +1,12 @@
 [submodule "SourceAssets"]
     path = SourceAssets
     url = ../KatanaSourceAssets
-[submodule "Katana/Assets/Modules/Unity-URP-Volumetric-Light"]
-	path = Katana/Assets/Modules/Unity-URP-Volumetric-Light
-	url = ../../nnra6864/Unity-URP-Volumetric-Light
 [submodule "Modules/ArtificeToolkit"]
 	path = Modules/ArtificeToolkit
-	url = ../../nnra6864/ArtificeToolkit
+	url = ../../AbZorbaGames/ArtificeToolkit
 [submodule "Modules/bgTools-playerPrefsEditor"]
 	path = Modules/bgTools-playerPrefsEditor
-	url = ../../nnra6864/bgTools-playerPrefsEditor
+	url = ../../Dysman/bgTools-playerPrefsEditor
 [submodule "Modules/NnUnityUtils"]
 	path = Modules/NnUnityUtils
 	url = ../../nnra6864/NnUnityUtils
@@ -21,40 +18,37 @@
 	url = ../../nnra6864/NnUnityTextUtils
 [submodule "Modules/Unity-URP-Volumetric-Light"]
 	path = Modules/Unity-URP-Volumetric-Light
-	url = ../../nnra6864/Unity-URP-Volumetric-Light
-[submodule "Modules/UnityCodePreview"]
-	path = Modules/UnityCodePreview
-	url = ../../nnra6864/UnityCodePreview
-[submodule "Modules/UnityCustomToolbar"]
-	path = Modules/UnityCustomToolbar
-	url = ../../nnra6864/UnityCustomToolbar
-[submodule "Modules/UnityFastScriptReload"]
-	path = Modules/UnityFastScriptReload
-	url = ../../nnra6864/UnityFastScriptReload
-[submodule "Modules/UnitySceneManipulator"]
-	path = Modules/UnitySceneManipulator
-	url = ../../nnra6864/UnitySceneManipulator
+	url = ../../CristianQiu/Unity-URP-Volumetric-Light
+[submodule "Modules/CodePreview"]
+	path = Modules/CodePreview
+	url = ../../Alaxxxx/CodePreview
+[submodule "Modules/CustomToolbar"]
+	path = Modules/CustomToolbar
+	url = ../../Alaxxxx/CustomToolbar
+[submodule "Modules/SceneManipulator"]
+	path = Modules/SceneManipulator
+	url = ../../Alaxxxx/SceneManipulator
 [submodule "Modules/NnUnityTextureRemapper"]
 	path = Modules/NnUnityTextureRemapper
 	url = ../../nnra6864/NnUnityTextureRemapper
 [submodule "Modules/ZLinq"]
 	path = Modules/ZLinq
-	url = ../../nnra6864-mirrors/ZLinq
+	url = ../../Cysharp/ZLinq
 [submodule "Modules/UnityAssetUsageDetector"]
 	path = Modules/UnityAssetUsageDetector
-	url = ../../nnra6864/UnityAssetUsageDetector
-[submodule "Modules/UnityUIEffect"]
-	path = Modules/UnityUIEffect
-	url = ../../nnra6864/UnityUIEffect
-[submodule "Modules/UnityHierarchyDecorator"]
-	path = Modules/UnityHierarchyDecorator
-	url = ../../nnra6864/UnityHierarchyDecorator
-[submodule "Modules/Unity-Unified-Universal-Blur"]
-	path = Modules/Unity-Unified-Universal-Blur
-	url = ../../nnra6864/Unity-Unified-Universal-Blur
+	url = ../../yasirkula/UnityAssetUsageDetector
+[submodule "Modules/UIEffect"]
+	path = Modules/UIEffect
+	url = ../../mob-sakai/UIEffect
+[submodule "Modules/HierarchyDecorator"]
+	path = Modules/HierarchyDecorator
+	url = ../../WooshiiDev/HierarchyDecorator
+[submodule "Modules/Unified-Universal-Blur"]
+	path = Modules/Unified-Universal-Blur
+	url = ../../lukakldiashvili/Unified-Universal-Blur
 [submodule "Modules/unity-mulligan-renamer"]
 	path = Modules/unity-mulligan-renamer
-	url = ../../nnra6864/unity-mulligan-renamer
-[submodule "Modules/UnityBetterPhysics"]
-	path = Modules/UnityBetterPhysics
+	url = ../../redbluegames/unity-mulligan-renamer
+[submodule "Modules/BetterPhysics"]
+	path = Modules/BetterPhysics
 	url = ../../nnra6864/UnityBetterPhysics

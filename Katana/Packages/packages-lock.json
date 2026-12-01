@@ -10,7 +10,7 @@
       }
     },
     "com.coffee.ui-effect": {
-      "version": "file:../../Modules/UnityUIEffect/Packages/src",
+      "version": "file:../../Modules/UIEffect/Packages/src",
       "depth": 0,
       "source": "local",
       "dependencies": {
@@ -96,19 +96,19 @@
       "hash": "da8a264a30daf02a7365dbac920203fe1c0d9277"
     },
     "com.opalstudio.codepreview": {
-      "version": "file:../../Modules/UnityCodePreview",
+      "version": "file:../../Modules/CodePreview",
       "depth": 0,
       "source": "local",
       "dependencies": {}
     },
     "com.opalstudio.customtoolbar": {
-      "version": "file:../../Modules/UnityCustomToolbar",
+      "version": "file:../../Modules/CustomToolbar",
       "depth": 0,
       "source": "local",
       "dependencies": {}
     },
     "com.opalstudio.scenemanipulator": {
-      "version": "file:../../Modules/UnitySceneManipulator",
+      "version": "file:../../Modules/SceneManipulator",
       "depth": 0,
       "source": "local",
       "dependencies": {}
@@ -129,7 +129,7 @@
       "dependencies": {}
     },
     "com.sadnessmonday.betterphysics": {
-      "version": "file:../../Modules/UnityBetterPhysics/Assets/BetterPhysics",
+      "version": "file:../../Modules/BetterPhysics/Assets/BetterPhysics",
       "depth": 0,
       "source": "local",
       "dependencies": {
@@ -144,7 +144,7 @@
       "hash": "61962458dcd75068bd2324cf2ba5fc547d9e1ed8"
     },
     "com.unify.unified-universal-blur": {
-      "version": "file:../../Modules/Unity-Unified-Universal-Blur",
+      "version": "file:../../Modules/Unified-Universal-Blur",
       "depth": 0,
       "source": "local",
       "dependencies": {
@@ -421,7 +421,7 @@
       "hash": "97ee26eb3aed238acdb1617c6012b209b8664126"
     },
     "com.wooshii.hierarchydecorator": {
-      "version": "file:../../Modules/UnityHierarchyDecorator",
+      "version": "file:../../Modules/HierarchyDecorator",
       "depth": 0,
       "source": "local",
       "dependencies": {}
