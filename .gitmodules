@@ -3,7 +3,7 @@
     url = ../KatanaSourceAssets
 [submodule "Modules/ArtificeToolkit"]
 	path = Modules/ArtificeToolkit
-	url = ../../AbZorbaGames/ArtificeToolkit
+	url = ../../nnra6864/ArtificeToolkit
 [submodule "Modules/bgTools-playerPrefsEditor"]
 	path = Modules/bgTools-playerPrefsEditor
 	url = ../../Dysman/bgTools-playerPrefsEditor
