@@ -11,29 +11,17 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6457d5f3b9084dd4da54c23505dc0939, type: 3}
   m_Name: Default Validator Config
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: abzorba.artificetoolkit.editor::ArtificeToolkit.Editor.Artifice_SCR_ValidatorConfig
   autorun: 0
   batchingPriority: 150
   useCustomBatchingValue: 0
   customBatchingValue: 0
   scenesMap:
-    list:
-    - Key: ColosseumScene
-      Value: 1
-    - Key: MainMenuScene
-      Value: 1
-    - Key: 
-      Value: 1
-    - Key: Interactive Selective Kinematics Demo
-      Value: 1
-    - Key: SampleScene
-      Value: 1
-    - Key: SomeScene
-      Value: 1
-    - Key: Test
-      Value: 1
-  assetPathsMap:
     list: []
+  assetPathsMap:
+    list:
+    - Key: Assets
+      Value: 1
   logTypesMap:
     list:
     - Key: 3
@@ -44,22 +32,32 @@ MonoBehaviour:
       Value: 1
   validatorTypesMap:
     list:
-    - Key: Artifice_ValidatorModule_NullScriptChecker
-      Value: 1
     - Key: Artifice_ValidatorModule_IsArtificeEnabled
-      Value: 1
-    - Key: Artifice_ValidatorModule_CustomAttributeChecker
-      Value: 1
-    - Key: Artifice_ValidatorModule_ScriptableObject
-      Value: 1
-    - Key: Artifice_ValidatorModule_ScriptableObject_NullReferenceChecker
       Value: 1
     - Key: Artifice_ValidatorModule_ScriptableObject_CustomAttributeChecker
       Value: 1
     - Key: Artifice_ValidatorModule_NullScriptChecker_GameObjects
       Value: 1
+    - Key: Artifice_ValidatorModule_ScriptableObject_NullReferenceChecker
+      Value: 1
+    - Key: Artifice_ValidatorModule_CustomAttributeChecker
+      Value: 1
   validatorModuleConfigurations:
+  - typeName: Artifice_ValidatorModule_IsArtificeEnabled
+    isOverridingDefaultConfiguration: 0
+    isAutorun: 1
+    batchingPriority: 150
+    useCustomBatchingValue: 0
+    customBatchingValue: 0
+    assetPathsToInclude: []
   - typeName: Artifice_ValidatorModule_ScriptableObject_CustomAttributeChecker
+    isOverridingDefaultConfiguration: 0
+    isAutorun: 1
+    batchingPriority: 150
+    useCustomBatchingValue: 0
+    customBatchingValue: 0
+    assetPathsToInclude: []
+  - typeName: Artifice_ValidatorModule_NullScriptChecker_GameObjects
     isOverridingDefaultConfiguration: 0
     isAutorun: 1
     batchingPriority: 150
@@ -74,20 +72,6 @@ MonoBehaviour:
     customBatchingValue: 0
     assetPathsToInclude: []
   - typeName: Artifice_ValidatorModule_CustomAttributeChecker
-    isOverridingDefaultConfiguration: 0
-    isAutorun: 1
-    batchingPriority: 150
-    useCustomBatchingValue: 0
-    customBatchingValue: 0
-    assetPathsToInclude: []
-  - typeName: Artifice_ValidatorModule_NullScriptChecker_GameObjects
-    isOverridingDefaultConfiguration: 0
-    isAutorun: 1
-    batchingPriority: 150
-    useCustomBatchingValue: 0
-    customBatchingValue: 0
-    assetPathsToInclude: []
-  - typeName: Artifice_ValidatorModule_IsArtificeEnabled
     isOverridingDefaultConfiguration: 0
     isAutorun: 1
     batchingPriority: 150
