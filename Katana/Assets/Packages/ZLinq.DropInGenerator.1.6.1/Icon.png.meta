@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 51fcf38b1aa2c50e989a23f491f904f0
+guid: e0bcf341bfcaade35890964c42eac27d
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -143,3 +143,9 @@ TextureImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}
+  blockCollection:
+    blocks: []
+  references:
+    version: 2
+    RefIds: []

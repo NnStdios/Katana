@@ -3,7 +3,6 @@
     "com.abzorba.artificetoolkit": "file:../../Modules/ArtificeToolkit",
     "com.coffee.ui-effect": "file:../../Modules/UIEffect/Packages/src",
     "com.cqf.urpvolumetricfog": "file:../../Modules/Unity-URP-Volumetric-Light",
-    "com.cysharp.zlinq": "file:../../Modules/ZLinq/src/ZLinq.Unity/Assets/ZLinq.Unity",
     "com.github-glitchenzo.nugetforunity": "https://github.com/GlitchEnzo/NuGetForUnity.git?path=/src/NuGetForUnity",
     "com.jimmycushnie.noisynodes": "https://github.com/JimmyCushnie/Noisy-Nodes.git",
     "com.nnra6864.nn-unity-easings": "file:../../Modules/NnUnityEasings",
