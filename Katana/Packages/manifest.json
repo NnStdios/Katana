@@ -12,7 +12,6 @@
     "com.nnra6864.nn-unity-utils": "file:../../Modules/NnUnityUtils",
     "com.nnra6864.openfracture": "https://github.com/nnra6864/OpenFracture.git",
     "com.nnra6864.smoothscenecamera": "https://github.com/nnra6864/SmoothSceneCamera.git",
-    "com.ogxd.project-curator": "https://github.com/ogxd/project-curator.git",
     "com.opalstudio.codepreview": "file:../../Modules/CodePreview",
     "com.opalstudio.customtoolbar": "file:../../Modules/CustomToolbar",
     "com.opalstudio.scenemanipulator": "file:../../Modules/SceneManipulator",

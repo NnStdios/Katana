@@ -34,7 +34,7 @@
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "c2af83c9d4f8cdaada9d4a0e94de2f195d8e1d01"
+      "hash": "4a2d9c8e6a4f0fa50ecb24ec2d14ae588b1951da"
     },
     "com.jimmycushnie.noisynodes": {
       "version": "https://github.com/JimmyCushnie/Noisy-Nodes.git",
@@ -87,13 +87,6 @@
         "com.unity.editorcoroutines": "1.0.0"
       },
       "hash": "3a12aabc79dd707d537942aca2c6c9c1ab7ac3c3"
-    },
-    "com.ogxd.project-curator": {
-      "version": "https://github.com/ogxd/project-curator.git",
-      "depth": 0,
-      "source": "git",
-      "dependencies": {},
-      "hash": "da8a264a30daf02a7365dbac920203fe1c0d9277"
     },
     "com.opalstudio.codepreview": {
       "version": "file:../../Modules/CodePreview",
