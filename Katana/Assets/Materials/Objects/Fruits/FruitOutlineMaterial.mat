@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Editor::UnityEditor.Rendering.Universal.AssetVersion
-  version: 11
+  version: 12
 --- !u!21 &2100000
 Material:
   serializedVersion: 8
@@ -56,6 +56,8 @@ Material:
     - _OutlineThickness: 1.1
     - _QueueControl: 0
     - _QueueOffset: 0
+    - _ScreenSpaceReflections: 1
+    - _ScreenSpaceReflectionsContributeTransparent: 1
     m_Colors:
     - _OutlineColor: {r: 0, g: 0.49019608, b: 1, a: 1}
     - _OutlineEmission: {r: 3.2000005, g: 17.6, b: 31.999998, a: 1}

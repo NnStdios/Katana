@@ -14,14 +14,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   globalData:
     showActiveToggles: 1
+    activeToggleType: 0
     activeSwiping: 1
     swipeSameState: 1
     swipeSelectionOnly: 1
     depthMode: 0
     tagLayerLayout: 0
-    showTags: 1
-    showLayers: 1
-    applyChildLayers: 1
+    tagSettings:
+      show: 1
+      colorSettings:
+        useSolidColor: 0
+        useRandomColor: 0
+        solidColor: {r: 0.56078434, g: 0.9372549, b: 1, a: 1}
+        hue: 0
+        saturation: 0.5
+        brightness: 2
+      hideUntagged: 0
+    layerSettings:
+      show: 1
+      colorSettings:
+        useSolidColor: 0
+        useRandomColor: 0
+        solidColor: {r: 0.75686276, g: 1, b: 0.6745098, a: 1}
+        hue: 0
+        saturation: 0.5
+        brightness: 2
+      applyChildLayers: 1
     showAllComponents: 1
     showBreadcrumbs: 1
     instanceBreadcrumbs:
@@ -41,6 +59,7 @@ MonoBehaviour:
     styles:
     - prefix: =
       noSpaceAfterPrefix: 0
+      isRegex: 0
       name: Header (Centered)
       font: {fileID: 0}
       fontSize: 11
@@ -115,12 +134,17 @@ MonoBehaviour:
         m_TextClipping: 0
         m_ImagePosition: 0
         m_ContentOffset: {x: 0, y: 0}
+        m_ContentSpacing: 1
         m_FixedWidth: 0
         m_FixedHeight: 0
+        m_ImageIsTopAligned: 0
         m_StretchWidth: 1
         m_StretchHeight: 0
+        m_IsSDF: 0
+      capturedGroups: []
     - prefix: '-'
       noSpaceAfterPrefix: 0
+      isRegex: 0
       name: Subheader
       font: {fileID: 0}
       fontSize: 10
@@ -195,12 +219,17 @@ MonoBehaviour:
         m_TextClipping: 0
         m_ImagePosition: 0
         m_ContentOffset: {x: 0, y: 0}
+        m_ContentSpacing: 1
         m_FixedWidth: 0
         m_FixedHeight: 0
+        m_ImageIsTopAligned: 0
         m_StretchWidth: 1
         m_StretchHeight: 0
+        m_IsSDF: 0
+      capturedGroups: []
     - prefix: +
       noSpaceAfterPrefix: 0
+      isRegex: 0
       name: Mini Header (Centered)
       font: {fileID: 0}
       fontSize: 10
@@ -275,10 +304,14 @@ MonoBehaviour:
         m_TextClipping: 0
         m_ImagePosition: 0
         m_ContentOffset: {x: 0, y: 0}
+        m_ContentSpacing: 1
         m_FixedWidth: 0
         m_FixedHeight: 0
+        m_ImageIsTopAligned: 0
         m_StretchWidth: 1
         m_StretchHeight: 0
+        m_IsSDF: 0
+      capturedGroups: []
     twoToneBackground: 1
     lightMode:
       colorOne: {r: 0.8, g: 0.8, b: 0.8, a: 1}
@@ -286,6 +319,10 @@ MonoBehaviour:
     darkMode:
       colorOne: {r: 0.245, g: 0.245, b: 0.245, a: 1}
       colorTwo: {r: 0.225, g: 0.225, b: 0.225, a: 1}
+    showSceneItemHighlight: 1
+    sceneItemHighlight:
+      color: {r: 0.16078432, g: 0.16078432, b: 0.16078432, a: 0.19607843}
+      lineThickness: 16
   components:
     enableIcons: 1
     clickToToggleComponent: 1
@@ -295,9 +332,20 @@ MonoBehaviour:
     unityGroups:
     - name: General
       components:
+      - displayName: AdaptivePerformanceManager
+        name: UnityEngine.AdaptivePerformance.AdaptivePerformanceManager, UnityEngine.AdaptivePerformanceModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        content:
+          m_Text: 
+          m_Image: {fileID: 0}
+          m_Tooltip: 
+          m_TextWithWhitespace: 
+        shown: 0
+        excluded: 0
+        isBuiltIn: 1
+        script: {fileID: 0}
+        hasToggle: 1
       - displayName: AddExceptionHandler
-        name: AddressableAssets.DocExampleCode.AddExceptionHandler, Unity.Addressables.Editor.Tests.DocExampleCode,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: AddressableAssets.DocExampleCode.AddExceptionHandler, Unity.Addressables.DocExampleCode.Editor.Tests, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -309,8 +357,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: ArticulationBody
-        name: UnityEngine.ArticulationBody, UnityEngine.PhysicsModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.ArticulationBody, UnityEngine.PhysicsModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -322,8 +369,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: AsynchronousLoading
-        name: AddressableAssets.DocExampleCode.AsynchronousLoading, Unity.Addressables.Editor.Tests.DocExampleCode,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: AddressableAssets.DocExampleCode.AsynchronousLoading, Unity.Addressables.DocExampleCode.Editor.Tests, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -335,8 +381,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Camera
-        name: UnityEngine.Camera, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.Camera, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -348,8 +393,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: CameraSwitcher
-        name: UnityEngine.Rendering.CameraSwitcher, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Rendering.CameraSwitcher, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -361,8 +405,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: CharacterController
-        name: UnityEngine.CharacterController, UnityEngine.PhysicsModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.CharacterController, UnityEngine.PhysicsModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -374,8 +417,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: CinemachineUniversalPixelPerfect
-        name: UnityEngine.Rendering.Universal.CinemachineUniversalPixelPerfect, Unity.RenderPipelines.Universal.2D.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Rendering.Universal.CinemachineUniversalPixelPerfect, Unity.RenderPipelines.Universal.2D.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -387,8 +429,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Cloth
-        name: UnityEngine.Cloth, UnityEngine.ClothModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.Cloth, UnityEngine.ClothModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -400,398 +441,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: ConstantForce
-        name: UnityEngine.ConstantForce, UnityEngine.PhysicsModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerBitField
-        name: UnityEngine.Rendering.UI.DebugUIHandlerBitField, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerButton
-        name: UnityEngine.Rendering.UI.DebugUIHandlerButton, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerColor
-        name: UnityEngine.Rendering.UI.DebugUIHandlerColor, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerContainer
-        name: UnityEngine.Rendering.UI.DebugUIHandlerContainer, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerEnumField
-        name: UnityEngine.Rendering.UI.DebugUIHandlerEnumField, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerEnumHistory
-        name: UnityEngine.Rendering.UI.DebugUIHandlerEnumHistory, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerFloatField
-        name: UnityEngine.Rendering.UI.DebugUIHandlerFloatField, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerFoldout
-        name: UnityEngine.Rendering.UI.DebugUIHandlerFoldout, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerGroup
-        name: UnityEngine.Rendering.UI.DebugUIHandlerGroup, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerHBox
-        name: UnityEngine.Rendering.UI.DebugUIHandlerHBox, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerIndirectFloatField
-        name: UnityEngine.Rendering.UI.DebugUIHandlerIndirectFloatField, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerIndirectToggle
-        name: UnityEngine.Rendering.UI.DebugUIHandlerIndirectToggle, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerIntField
-        name: UnityEngine.Rendering.UI.DebugUIHandlerIntField, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerMessageBox
-        name: UnityEngine.Rendering.UI.DebugUIHandlerMessageBox, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerObject
-        name: UnityEngine.Rendering.UI.DebugUIHandlerObject, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerObjectList
-        name: UnityEngine.Rendering.UI.DebugUIHandlerObjectList, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerObjectPopupField
-        name: UnityEngine.Rendering.UI.DebugUIHandlerObjectPopupField, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerPanel
-        name: UnityEngine.Rendering.UI.DebugUIHandlerPanel, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerProgressBar
-        name: UnityEngine.Rendering.UI.DebugUIHandlerProgressBar, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerRow
-        name: UnityEngine.Rendering.UI.DebugUIHandlerRow, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerToggle
-        name: UnityEngine.Rendering.UI.DebugUIHandlerToggle, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerToggleHistory
-        name: UnityEngine.Rendering.UI.DebugUIHandlerToggleHistory, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerUIntField
-        name: UnityEngine.Rendering.UI.DebugUIHandlerUIntField, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerValue
-        name: UnityEngine.Rendering.UI.DebugUIHandlerValue, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerValueTuple
-        name: UnityEngine.Rendering.UI.DebugUIHandlerValueTuple, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerVBox
-        name: UnityEngine.Rendering.UI.DebugUIHandlerVBox, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerVector2
-        name: UnityEngine.Rendering.UI.DebugUIHandlerVector2, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerVector3
-        name: UnityEngine.Rendering.UI.DebugUIHandlerVector3, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerVector4
-        name: UnityEngine.Rendering.UI.DebugUIHandlerVector4, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerWidget
-        name: UnityEngine.Rendering.UI.DebugUIHandlerWidget, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.ConstantForce, UnityEngine.PhysicsModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -803,8 +453,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: DebugUpdater
-        name: UnityEngine.Rendering.DebugUpdater, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Rendering.DebugUpdater, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -816,8 +465,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: DecalProjector
-        name: UnityEngine.Rendering.Universal.DecalProjector, Unity.RenderPipelines.Universal.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Rendering.Universal.DecalProjector, Unity.RenderPipelines.Universal.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -829,8 +477,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: DeclaringReferences
-        name: AddressableAssets.DocExampleCode.DeclaringReferences, Unity.Addressables.Editor.Tests.DocExampleCode,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: AddressableAssets.DocExampleCode.DeclaringReferences, Unity.Addressables.DocExampleCode.Editor.Tests, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -842,8 +489,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: DelayedActionManager
-        name: UnityEngine.ResourceManagement.Util.DelayedActionManager, Unity.ResourceManager,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.ResourceManagement.Util.DelayedActionManager, Unity.ResourceManager, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -855,8 +501,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: DisallowGPUDrivenRendering
-        name: UnityEngine.Rendering.DisallowGPUDrivenRendering, Unity.RenderPipelines.GPUDriven.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Rendering.DisallowGPUDrivenRendering, Unity.RenderPipelines.GPUDriven.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -868,8 +513,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: DropdownItem
-        name: UnityEngine.UI.Dropdown+DropdownItem, UnityEngine.UI, Version=1.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: TMPro.TMP_Dropdown+DropdownItem, Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -881,8 +525,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: DropdownItem
-        name: TMPro.TMP_Dropdown+DropdownItem, Unity.TextMeshPro, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.UI.Dropdown+DropdownItem, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -894,8 +537,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: EventTrigger
-        name: UnityEngine.EventSystems.EventTrigger, UnityEngine.UI, Version=1.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.EventSystems.EventTrigger, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -907,21 +549,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: FlareLayer
-        name: UnityEngine.FlareLayer, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: FrameTimeMeasurement
-        name: Unity.PerformanceTesting.Measurements.FrameTimeMeasurement, Unity.PerformanceTesting,
-          Version=3.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.FlareLayer, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -933,8 +561,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: FreeCamera
-        name: UnityEngine.Rendering.FreeCamera, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Rendering.FreeCamera, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -946,8 +573,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: GameObjectLocalizer
-        name: UnityEngine.Localization.PropertyVariants.GameObjectLocalizer, Unity.Localization,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Localization.PropertyVariants.GameObjectLocalizer, Unity.Localization, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -959,8 +585,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: GameViewEventCatcher
-        name: UnityEngine.Rendering.MousePositionDebug+GameViewEventCatcher, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Rendering.MousePositionDebug+GameViewEventCatcher, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -972,8 +597,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Grid
-        name: UnityEngine.Grid, UnityEngine.GridModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.Grid, UnityEngine.GridModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -985,8 +609,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: GridLayout
-        name: UnityEngine.GridLayout, UnityEngine.GridModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.GridLayout, UnityEngine.GridModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -998,8 +621,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Halo
-        name: UnityEngine.Halo, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.Halo, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1011,34 +633,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: HandleDownloadError
-        name: AddressableAssets.DocExampleCode.HandleDownloadError, Unity.Addressables.Editor.Tests.DocExampleCode,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: InputSystemEventSystem
-        name: UnityEngine.UIElements.InputSystem.InputSystemEventSystem, UnityEngine.UIElementsModule,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: InputWrapper
-        name: UnityEngine.UIElements.InputWrapper, UnityEngine.UIElementsModule,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: AddressableAssets.DocExampleCode.HandleDownloadError, Unity.Addressables.DocExampleCode.Editor.Tests, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1050,8 +645,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: InstantiateFromKey
-        name: AddressableAssets.DocExampleCode.InstantiateFromKey, Unity.Addressables.Editor.Tests.DocExampleCode,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: AddressableAssets.DocExampleCode.InstantiateFromKey, Unity.Addressables.DocExampleCode.Editor.Tests, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1063,8 +657,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: InstantiateReference
-        name: AddressableAssets.DocExampleCode.InstantiateReference, Unity.Addressables.Editor.Tests.DocExampleCode,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: AddressableAssets.DocExampleCode.InstantiateReference, Unity.Addressables.DocExampleCode.Editor.Tests, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1076,8 +669,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: LensFlare
-        name: UnityEngine.LensFlare, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.LensFlare, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1089,8 +681,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: LensFlareComponentSRP
-        name: UnityEngine.Rendering.LensFlareComponentSRP, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Rendering.LensFlareComponentSRP, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1102,8 +693,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Light
-        name: UnityEngine.Light, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.Light, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1115,8 +705,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: LightAnchor
-        name: UnityEngine.LightAnchor, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.LightAnchor, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1128,8 +717,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: LightProbeGroup
-        name: UnityEngine.LightProbeGroup, UnityEngine.CoreModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.LightProbeGroup, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1141,8 +729,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: LightProbeProxyVolume
-        name: UnityEngine.LightProbeProxyVolume, UnityEngine.CoreModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.LightProbeProxyVolume, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1154,8 +741,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: LoadAddress
-        name: AddressableAssets.DocExampleCode.LoadAddress, Unity.Addressables.Editor.Tests.DocExampleCode,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: AddressableAssets.DocExampleCode.LoadAddress, Unity.Addressables.DocExampleCode.Editor.Tests, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1167,8 +753,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: LoadFromReference
-        name: AddressableAssets.DocExampleCode.LoadFromReference, Unity.Addressables.Editor.Tests.DocExampleCode,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: AddressableAssets.DocExampleCode.LoadFromReference, Unity.Addressables.DocExampleCode.Editor.Tests, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1180,8 +765,31 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: LoadMultiple
-        name: AddressableAssets.DocExampleCode.LoadMultiple, Unity.Addressables.Editor.Tests.DocExampleCode,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: AddressableAssets.DocExampleCode.LoadMultiple, Unity.Addressables.DocExampleCode.Editor.Tests, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        content:
+          m_Text: 
+          m_Image: {fileID: 0}
+          m_Tooltip: 
+          m_TextWithWhitespace: 
+        shown: 0
+        excluded: 0
+        isBuiltIn: 1
+        script: {fileID: 0}
+        hasToggle: 1
+      - displayName: LoadMultipleWithAwait
+        name: AddressableAssets.DocExampleCode.LoadMultipleWithAwait, Unity.Addressables.DocExampleCode.Editor.Tests, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        content:
+          m_Text: 
+          m_Image: {fileID: 0}
+          m_Tooltip: 
+          m_TextWithWhitespace: 
+        shown: 0
+        excluded: 0
+        isBuiltIn: 1
+        script: {fileID: 0}
+        hasToggle: 1
+      - displayName: LoadOnceWithAwait
+        name: AddressableAssets.DocExampleCode.LoadOnceWithAwait, Unity.Addressables.DocExampleCode.Editor.Tests, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1193,8 +801,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: LoadSceneByAddress
-        name: AddressableAssets.DocExampleCode.LoadSceneByAddress, Unity.Addressables.Editor.Tests.DocExampleCode,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: AddressableAssets.DocExampleCode.LoadSceneByAddress, Unity.Addressables.DocExampleCode.Editor.Tests, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1206,8 +813,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: LoadSynchronously
-        name: AddressableAssets.DocExampleCode.LoadSynchronously, Unity.Addressables.Editor.Tests.DocExampleCode,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: AddressableAssets.DocExampleCode.LoadSynchronously, Unity.Addressables.DocExampleCode.Editor.Tests, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1219,8 +825,19 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: LoadWithAddress
-        name: AddressableAssets.DocExampleCode.LoadWithAddress, Unity.Addressables.Editor.Tests.DocExampleCode,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: AddressableAssets.DocExampleCode.LoadWithAddress, Unity.Addressables.DocExampleCode.Editor.Tests, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        content:
+          m_Text: 
+          m_Image: {fileID: 0}
+          m_Tooltip: 
+          m_TextWithWhitespace: 
+        shown: 0
+        excluded: 0
+        isBuiltIn: 1
+        script: {fileID: 0}
+        hasToggle: 1
+      - displayName: LoadWithAwait
+        name: AddressableAssets.DocExampleCode.LoadWithAwait, Unity.Addressables.DocExampleCode.Editor.Tests, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1232,8 +849,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: LoadWithEvent
-        name: AddressableAssets.DocExampleCode.LoadWithEvent, Unity.Addressables.Editor.Tests.DocExampleCode,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: AddressableAssets.DocExampleCode.LoadWithEvent, Unity.Addressables.DocExampleCode.Editor.Tests, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1245,8 +861,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: LoadWithIEnumerator
-        name: AddressableAssets.DocExampleCode.LoadWithIEnumerator, Unity.Addressables.Editor.Tests.DocExampleCode,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: AddressableAssets.DocExampleCode.LoadWithIEnumerator, Unity.Addressables.DocExampleCode.Editor.Tests, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1258,8 +873,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: LoadWithLabels
-        name: AddressableAssets.DocExampleCode.LoadWithLabels, Unity.Addressables.Editor.Tests.DocExampleCode,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: AddressableAssets.DocExampleCode.LoadWithLabels, Unity.Addressables.DocExampleCode.Editor.Tests, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1271,8 +885,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: LoadWithLocation
-        name: AddressableAssets.DocExampleCode.LoadWithLocation, Unity.Addressables.Editor.Tests.DocExampleCode,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: AddressableAssets.DocExampleCode.LoadWithLocation, Unity.Addressables.DocExampleCode.Editor.Tests, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1284,8 +897,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: LoadWithReference
-        name: AddressableAssets.DocExampleCode.LoadWithReference, Unity.Addressables.Editor.Tests.DocExampleCode,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: AddressableAssets.DocExampleCode.LoadWithReference, Unity.Addressables.DocExampleCode.Editor.Tests, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1297,8 +909,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: LoadWithTask
-        name: AddressableAssets.DocExampleCode.LoadWithTask, Unity.Addressables.Editor.Tests.DocExampleCode,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: AddressableAssets.DocExampleCode.LoadWithTask, Unity.Addressables.DocExampleCode.Editor.Tests, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1310,8 +921,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: LocalizationBehaviour
-        name: UnityEngine.Localization.LocalizationBehaviour, Unity.Localization,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Localization.LocalizationBehaviour, Unity.Localization, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1323,8 +933,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: LocalizedAssetEvent`3
-        name: UnityEngine.Localization.Components.LocalizedAssetEvent`3, Unity.Localization,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Localization.Components.LocalizedAssetEvent`3, Unity.Localization, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1336,8 +945,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: LocalizedGameObjectEvent
-        name: UnityEngine.Localization.Components.LocalizedGameObjectEvent, Unity.Localization,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Localization.Components.LocalizedGameObjectEvent, Unity.Localization, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1349,8 +957,19 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: LocalizedMonoBehaviour
-        name: UnityEngine.Localization.Components.LocalizedMonoBehaviour, Unity.Localization,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Localization.Components.LocalizedMonoBehaviour, Unity.Localization, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        content:
+          m_Text: 
+          m_Image: {fileID: 0}
+          m_Tooltip: 
+          m_TextWithWhitespace: 
+        shown: 0
+        excluded: 0
+        isBuiltIn: 1
+        script: {fileID: 0}
+        hasToggle: 1
+      - displayName: LocalizeGameObjectEvent
+        name: Unity.Localization.Components.LocalizeGameObjectEvent, UnityEngine.LocalizationRuntimeModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1362,8 +981,19 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: LocalizeSpriteEvent
-        name: UnityEngine.Localization.Components.LocalizeSpriteEvent, Unity.Localization,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Localization.Components.LocalizeSpriteEvent, Unity.Localization, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        content:
+          m_Text: 
+          m_Image: {fileID: 0}
+          m_Tooltip: 
+          m_TextWithWhitespace: 
+        shown: 0
+        excluded: 0
+        isBuiltIn: 1
+        script: {fileID: 0}
+        hasToggle: 1
+      - displayName: LocalizeSpriteEvent
+        name: Unity.Localization.Components.LocalizeSpriteEvent, UnityEngine.LocalizationRuntimeModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1375,8 +1005,43 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: LocalizeStringEvent
-        name: UnityEngine.Localization.Components.LocalizeStringEvent, Unity.Localization,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Localization.Components.LocalizeStringEvent, Unity.Localization, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        content:
+          m_Text: 
+          m_Image: {fileID: 0}
+          m_Tooltip: 
+          m_TextWithWhitespace: 
+        shown: 0
+        excluded: 0
+        isBuiltIn: 1
+        script: {fileID: 0}
+        hasToggle: 1
+      - displayName: LocalizeStringEvent
+        name: Unity.Localization.Components.LocalizeStringEvent, UnityEngine.LocalizationRuntimeModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        content:
+          m_Text: 
+          m_Image: {fileID: 0}
+          m_Tooltip: 
+          m_TextWithWhitespace: 
+        shown: 0
+        excluded: 0
+        isBuiltIn: 1
+        script: {fileID: 0}
+        hasToggle: 1
+      - displayName: LocalizeStringListEvent
+        name: UnityEngine.Localization.Components.LocalizeStringListEvent, Unity.Localization, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        content:
+          m_Text: 
+          m_Image: {fileID: 0}
+          m_Tooltip: 
+          m_TextWithWhitespace: 
+        shown: 0
+        excluded: 0
+        isBuiltIn: 1
+        script: {fileID: 0}
+        hasToggle: 1
+      - displayName: LocalizeStringListEvent
+        name: Unity.Localization.Components.LocalizeStringListEvent, UnityEngine.LocalizationRuntimeModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1388,8 +1053,19 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: LocalizeTextureEvent
-        name: UnityEngine.Localization.Components.LocalizeTextureEvent, Unity.Localization,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Localization.Components.LocalizeTextureEvent, Unity.Localization, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        content:
+          m_Text: 
+          m_Image: {fileID: 0}
+          m_Tooltip: 
+          m_TextWithWhitespace: 
+        shown: 0
+        excluded: 0
+        isBuiltIn: 1
+        script: {fileID: 0}
+        hasToggle: 1
+      - displayName: LocalizeTextureEvent
+        name: Unity.Localization.Components.LocalizeTextureEvent, UnityEngine.LocalizationRuntimeModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1401,8 +1077,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: LODGroup
-        name: UnityEngine.LODGroup, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.LODGroup, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1414,8 +1089,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: MiscellaneousTopics
-        name: AddressableAssets.DocExampleCode.MiscellaneousTopics, Unity.Addressables.Editor.Tests.DocExampleCode,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: AddressableAssets.DocExampleCode.MiscellaneousTopics, Unity.Addressables.DocExampleCode.Editor.Tests, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1427,8 +1101,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: MonoBehaviourCallbackHooks
-        name: MonoBehaviourCallbackHooks, Unity.ResourceManager, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: MonoBehaviourCallbackHooks, Unity.ResourceManager, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1440,8 +1113,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: MultiplayerRolesData
-        name: UnityEngine.MultiplayerRolesData, UnityEngine.MultiplayerModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.MultiplayerRolesData, UnityEngine.MultiplayerModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1453,8 +1125,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 0
       - displayName: NoiseComponent
-        name: UnityEngine.TerrainTools.NoiseComponent, Unity.TerrainTools.Editor,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.TerrainTools.NoiseComponent, Unity.TerrainTools.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1466,8 +1137,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: OcclusionArea
-        name: UnityEngine.OcclusionArea, UnityEngine.CoreModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.OcclusionArea, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1479,8 +1149,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 0
       - displayName: OcclusionPortal
-        name: UnityEngine.OcclusionPortal, UnityEngine.CoreModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.OcclusionPortal, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1492,8 +1161,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 0
       - displayName: OnScreenButton
-        name: UnityEngine.InputSystem.OnScreen.OnScreenButton, Unity.InputSystem,
-          Version=1.11.2.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.InputSystem.OnScreen.OnScreenButton, Unity.InputSystem, Version=7.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1505,8 +1173,19 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: OnScreenStick
-        name: UnityEngine.InputSystem.OnScreen.OnScreenStick, Unity.InputSystem,
-          Version=1.11.2.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.InputSystem.OnScreen.OnScreenStick, Unity.InputSystem, Version=7.0.0.0, Culture=neutral, PublicKeyToken=null
+        content:
+          m_Text: 
+          m_Image: {fileID: 0}
+          m_Tooltip: 
+          m_TextWithWhitespace: 
+        shown: 0
+        excluded: 0
+        isBuiltIn: 1
+        script: {fileID: 0}
+        hasToggle: 1
+      - displayName: PanelInputConfiguration
+        name: UnityEngine.UIElements.PanelInputConfiguration, UnityEngine.UIElementsModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1518,8 +1197,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: ParticleSystem
-        name: UnityEngine.ParticleSystem, UnityEngine.ParticleSystemModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.ParticleSystem, UnityEngine.ParticleSystemModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1531,21 +1209,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 0
       - displayName: ParticleSystemForceField
-        name: UnityEngine.ParticleSystemForceField, UnityEngine.ParticleSystemModule,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: PerformanceTestHelper
-        name: Unity.PerformanceTesting.PerformanceTestHelper, Unity.PerformanceTesting,
-          Version=3.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.ParticleSystemForceField, UnityEngine.ParticleSystemModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1557,8 +1221,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: PixelPerfectCamera
-        name: UnityEngine.Rendering.Universal.PixelPerfectCamera, Unity.RenderPipelines.Universal.2D.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Rendering.Universal.PixelPerfectCamera, Unity.RenderPipelines.Universal.2D.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1570,8 +1233,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: PlayableDirector
-        name: UnityEngine.Playables.PlayableDirector, UnityEngine.DirectorModule,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Playables.PlayableDirector, UnityEngine.DirectorModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1583,8 +1245,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: PlayerInput
-        name: UnityEngine.InputSystem.PlayerInput, Unity.InputSystem, Version=1.11.2.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.InputSystem.PlayerInput, Unity.InputSystem, Version=7.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1596,8 +1257,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: PlayerInputManager
-        name: UnityEngine.InputSystem.PlayerInputManager, Unity.InputSystem, Version=1.11.2.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.InputSystem.PlayerInputManager, Unity.InputSystem, Version=7.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1609,8 +1269,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: PlayerQuitHandler
-        name: UnityEngine.TestTools.TestRunner.Callbacks.PlayerQuitHandler, UnityEngine.TestRunner,
-          Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.TestTools.TestRunner.Callbacks.PlayerQuitHandler, UnityEngine.TestRunner, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1622,8 +1281,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: PlayModeRunnerCallback
-        name: UnityEngine.TestTools.TestRunner.Callbacks.PlayModeRunnerCallback,
-          UnityEngine.TestRunner, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.TestTools.TestRunner.Callbacks.PlayModeRunnerCallback, UnityEngine.TestRunner, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1635,8 +1293,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: PlaymodeTestsController
-        name: UnityEngine.TestTools.TestRunner.PlaymodeTestsController, UnityEngine.TestRunner,
-          Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.TestTools.TestRunner.PlaymodeTestsController, UnityEngine.TestRunner, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1648,8 +1305,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Preload
-        name: AddressableAssets.DocExampleCode.Preload, Unity.Addressables.Editor.Tests.DocExampleCode,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: AddressableAssets.DocExampleCode.Preload, Unity.Addressables.DocExampleCode.Editor.Tests, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1661,8 +1317,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: PreloadWithProgress
-        name: AddressableAssets.DocExampleCode.PreloadWithProgress, Unity.Addressables.Editor.Tests.DocExampleCode,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: AddressableAssets.DocExampleCode.PreloadWithProgress, Unity.Addressables.DocExampleCode.Editor.Tests, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1674,8 +1329,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: PrivateWebRequestOverride
-        name: AddressableAssets.DocExampleCode.PrivateWebRequestOverride, Unity.Addressables.Editor.Tests.DocExampleCode,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: AddressableAssets.DocExampleCode.PrivateWebRequestOverride, Unity.Addressables.DocExampleCode.Editor.Tests, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1687,8 +1341,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: ProbeAdjustmentVolume
-        name: UnityEngine.Rendering.ProbeAdjustmentVolume, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Rendering.ProbeAdjustmentVolume, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1700,8 +1353,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: ProbeTouchupVolume
-        name: UnityEngine.Rendering.ProbeTouchupVolume, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Rendering.ProbeTouchupVolume, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1713,8 +1365,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: ProbeVolume
-        name: UnityEngine.Rendering.ProbeVolume, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Rendering.ProbeVolume, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1726,21 +1377,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: ProbeVolumePerSceneData
-        name: UnityEngine.Rendering.ProbeVolumePerSceneData, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: ProfilerMarkerMeasurement
-        name: Unity.PerformanceTesting.Measurements.ProfilerMarkerMeasurement, Unity.PerformanceTesting,
-          Version=3.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Rendering.ProbeVolumePerSceneData, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1752,8 +1389,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Projector
-        name: UnityEngine.Projector, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.Projector, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1765,8 +1401,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: RectTransform
-        name: UnityEngine.RectTransform, UnityEngine.CoreModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.RectTransform, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1778,8 +1413,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 0
       - displayName: ReflectionProbe
-        name: UnityEngine.ReflectionProbe, UnityEngine.CoreModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.ReflectionProbe, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1791,8 +1425,31 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: RemoteTestResultSender
-        name: UnityEngine.TestTools.TestRunner.Callbacks.RemoteTestResultSender,
-          UnityEngine.TestRunner, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.TestTools.TestRunner.Callbacks.RemoteTestResultSender, UnityEngine.TestRunner, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+        content:
+          m_Text: 
+          m_Image: {fileID: 0}
+          m_Tooltip: 
+          m_TextWithWhitespace: 
+        shown: 0
+        excluded: 0
+        isBuiltIn: 1
+        script: {fileID: 0}
+        hasToggle: 1
+      - displayName: RuntimeDebugWindow
+        name: UnityEngine.Rendering.RuntimeDebugWindow, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        content:
+          m_Text: 
+          m_Image: {fileID: 0}
+          m_Tooltip: 
+          m_TextWithWhitespace: 
+        shown: 0
+        excluded: 0
+        isBuiltIn: 1
+        script: {fileID: 0}
+        hasToggle: 1
+      - displayName: RuntimePersistentDebugUI
+        name: UnityEngine.Rendering.RuntimePersistentDebugUI, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1804,8 +1461,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: SceneRenderPipeline
-        name: UnityEngine.Rendering.SceneRenderPipeline, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Rendering.SceneRenderPipeline, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1817,8 +1473,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: SelfCleanup
-        name: AddressableAssets.DocExampleCode.SelfCleanup, Unity.Addressables.Editor.Tests.DocExampleCode,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: AddressableAssets.DocExampleCode.SelfCleanup, Unity.Addressables.DocExampleCode.Editor.Tests, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1830,8 +1485,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: SignalReceiver
-        name: UnityEngine.Timeline.SignalReceiver, Unity.Timeline, Version=1.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Timeline.SignalReceiver, Unity.Timeline, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1843,8 +1497,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Skybox
-        name: UnityEngine.Skybox, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.Skybox, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1856,8 +1509,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: SortingGroup
-        name: UnityEngine.Rendering.SortingGroup, UnityEngine.CoreModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Rendering.SortingGroup, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1869,8 +1521,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: SpriteMask
-        name: UnityEngine.SpriteMask, UnityEngine.SpriteMaskModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.SpriteMask, UnityEngine.SpriteMaskModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1882,8 +1533,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: StreamingController
-        name: UnityEngine.StreamingController, UnityEngine.StreamingModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.StreamingController, UnityEngine.StreamingModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1895,8 +1545,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Terrain
-        name: UnityEngine.Terrain, UnityEngine.TerrainModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.Terrain, UnityEngine.TerrainModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1908,8 +1557,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: TerrainGroup
-        name: TerrainGroup, Unity.TerrainTools, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: TerrainGroup, Unity.TerrainTools, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1921,8 +1569,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Tilemap
-        name: UnityEngine.Tilemaps.Tilemap, UnityEngine.TilemapModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Tilemaps.Tilemap, UnityEngine.TilemapModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1934,8 +1581,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: TMP_ScrollbarEventHandler
-        name: TMPro.TMP_ScrollbarEventHandler, Unity.TextMeshPro, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: TMPro.TMP_ScrollbarEventHandler, Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1947,8 +1593,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: TouchSimulation
-        name: UnityEngine.InputSystem.EnhancedTouch.TouchSimulation, Unity.InputSystem,
-          Version=1.11.2.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.InputSystem.EnhancedTouch.TouchSimulation, Unity.InputSystem, Version=7.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1960,8 +1605,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: TrackedPoseDriver
-        name: UnityEngine.InputSystem.XR.TrackedPoseDriver, Unity.InputSystem, Version=1.11.2.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.InputSystem.XR.TrackedPoseDriver, Unity.InputSystem, Version=7.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1973,8 +1617,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Transform
-        name: UnityEngine.Transform, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.Transform, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1986,8 +1629,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 0
       - displayName: Tree
-        name: UnityEngine.Tree, UnityEngine.TerrainModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.Tree, UnityEngine.TerrainModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -1999,8 +1641,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 0
       - displayName: UIDocument
-        name: UnityEngine.UIElements.UIDocument, UnityEngine.UIElementsModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.UIElements.UIDocument, UnityEngine.UIElementsModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2012,8 +1653,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: UniversalAdditionalCameraData
-        name: UnityEngine.Rendering.Universal.UniversalAdditionalCameraData, Unity.RenderPipelines.Universal.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Rendering.Universal.UniversalAdditionalCameraData, Unity.RenderPipelines.Universal.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2025,8 +1665,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: UniversalAdditionalLightData
-        name: UnityEngine.Rendering.Universal.UniversalAdditionalLightData, Unity.RenderPipelines.Universal.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Rendering.Universal.UniversalAdditionalLightData, Unity.RenderPipelines.Universal.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2038,8 +1677,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: URPCameraBinder
-        name: UnityEngine.VFX.Utility.URPCameraBinder, Unity.RenderPipelines.Universal.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.VFX.Utility.URPCameraBinder, Unity.RenderPipelines.Universal.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2051,8 +1689,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: VFXEnabledBinder
-        name: UnityEngine.VFX.Utility.VFXEnabledBinder, Unity.VisualEffectGraph.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.VFX.Utility.VFXEnabledBinder, Unity.VisualEffectGraph.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2064,8 +1701,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: VFXHierarchyAttributeMapBinder
-        name: UnityEngine.VFX.Utility.VFXHierarchyAttributeMapBinder, Unity.VisualEffectGraph.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.VFX.Utility.VFXHierarchyAttributeMapBinder, Unity.VisualEffectGraph.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2077,8 +1713,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: VFXInputAxisBinder
-        name: UnityEngine.VFX.Utility.VFXInputAxisBinder, Unity.VisualEffectGraph.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.VFX.Utility.VFXInputAxisBinder, Unity.VisualEffectGraph.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2090,8 +1725,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: VFXInputButtonBinder
-        name: UnityEngine.VFX.Utility.VFXInputButtonBinder, Unity.VisualEffectGraph.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.VFX.Utility.VFXInputButtonBinder, Unity.VisualEffectGraph.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2103,8 +1737,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: VFXInputKeyBinder
-        name: UnityEngine.VFX.Utility.VFXInputKeyBinder, Unity.VisualEffectGraph.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.VFX.Utility.VFXInputKeyBinder, Unity.VisualEffectGraph.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2116,8 +1749,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: VFXInputMouseBinder
-        name: UnityEngine.VFX.Utility.VFXInputMouseBinder, Unity.VisualEffectGraph.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.VFX.Utility.VFXInputMouseBinder, Unity.VisualEffectGraph.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2129,8 +1761,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: VFXInputTouchBinder
-        name: UnityEngine.VFX.Utility.VFXInputTouchBinder, Unity.VisualEffectGraph.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.VFX.Utility.VFXInputTouchBinder, Unity.VisualEffectGraph.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2142,8 +1773,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: VFXLightBinder
-        name: UnityEngine.VFX.Utility.VFXLightBinder, Unity.VisualEffectGraph.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.VFX.Utility.VFXLightBinder, Unity.VisualEffectGraph.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2155,8 +1785,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: VFXMouseEventBinder
-        name: UnityEngine.VFX.Utility.VFXMouseEventBinder, Unity.VisualEffectGraph.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.VFX.Utility.VFXMouseEventBinder, Unity.VisualEffectGraph.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2168,8 +1797,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: VFXMultiplePositionBinder
-        name: UnityEngine.VFX.Utility.VFXMultiplePositionBinder, Unity.VisualEffectGraph.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.VFX.Utility.VFXMultiplePositionBinder, Unity.VisualEffectGraph.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2181,8 +1809,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: VFXPlaneBinder
-        name: UnityEngine.VFX.Utility.VFXPlaneBinder, Unity.VisualEffectGraph.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.VFX.Utility.VFXPlaneBinder, Unity.VisualEffectGraph.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2194,8 +1821,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: VFXPositionBinder
-        name: UnityEngine.VFX.Utility.VFXPositionBinder, Unity.VisualEffectGraph.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.VFX.Utility.VFXPositionBinder, Unity.VisualEffectGraph.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2207,8 +1833,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: VFXPreviousPositionBinder
-        name: UnityEngine.VFX.Utility.VFXPreviousPositionBinder, Unity.VisualEffectGraph.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.VFX.Utility.VFXPreviousPositionBinder, Unity.VisualEffectGraph.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2220,8 +1845,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: VFXPropertyBinder
-        name: UnityEngine.VFX.Utility.VFXPropertyBinder, Unity.VisualEffectGraph.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.VFX.Utility.VFXPropertyBinder, Unity.VisualEffectGraph.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2233,8 +1857,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: VFXRaycastBinder
-        name: UnityEngine.VFX.Utility.VFXRaycastBinder, Unity.VisualEffectGraph.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.VFX.Utility.VFXRaycastBinder, Unity.VisualEffectGraph.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2246,8 +1869,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: VFXRigidBodyCollisionEventBinder
-        name: UnityEngine.VFX.Utility.VFXRigidBodyCollisionEventBinder, Unity.VisualEffectGraph.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.VFX.Utility.VFXRigidBodyCollisionEventBinder, Unity.VisualEffectGraph.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2259,8 +1881,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: VFXSphereBinder
-        name: UnityEngine.VFX.Utility.VFXSphereBinder, Unity.VisualEffectGraph.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.VFX.Utility.VFXSphereBinder, Unity.VisualEffectGraph.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2272,8 +1893,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: VFXTerrainBinder
-        name: UnityEngine.VFX.Utility.VFXTerrainBinder, Unity.VisualEffectGraph.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.VFX.Utility.VFXTerrainBinder, Unity.VisualEffectGraph.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2285,8 +1905,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: VFXTransformBinder
-        name: UnityEngine.VFX.Utility.VFXTransformBinder, Unity.VisualEffectGraph.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.VFX.Utility.VFXTransformBinder, Unity.VisualEffectGraph.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2298,8 +1917,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: VFXTriggerEventBinder
-        name: UnityEngine.VFX.Utility.VFXTriggerEventBinder, Unity.VisualEffectGraph.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.VFX.Utility.VFXTriggerEventBinder, Unity.VisualEffectGraph.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2311,8 +1929,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: VFXUIDropdownBinder
-        name: UnityEngine.VFX.Utility.VFXUIDropdownBinder, Unity.VisualEffectGraph.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.VFX.Utility.VFXUIDropdownBinder, Unity.VisualEffectGraph.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2324,8 +1941,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: VFXUISliderBinder
-        name: UnityEngine.VFX.Utility.VFXUISliderBinder, Unity.VisualEffectGraph.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.VFX.Utility.VFXUISliderBinder, Unity.VisualEffectGraph.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2337,8 +1953,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: VFXUIToggleBinder
-        name: UnityEngine.VFX.Utility.VFXUIToggleBinder, Unity.VisualEffectGraph.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.VFX.Utility.VFXUIToggleBinder, Unity.VisualEffectGraph.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2350,8 +1965,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: VFXVelocityBinder
-        name: UnityEngine.VFX.Utility.VFXVelocityBinder, Unity.VisualEffectGraph.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.VFX.Utility.VFXVelocityBinder, Unity.VisualEffectGraph.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2363,8 +1977,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: VFXVisibilityEventBinder
-        name: UnityEngine.VFX.Utility.VFXVisibilityEventBinder, Unity.VisualEffectGraph.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.VFX.Utility.VFXVisibilityEventBinder, Unity.VisualEffectGraph.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2376,8 +1989,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: VideoPlayer
-        name: UnityEngine.Video.VideoPlayer, UnityEngine.VideoModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Video.VideoPlayer, UnityEngine.VideoModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2389,8 +2001,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: VirtualMouseInput
-        name: UnityEngine.InputSystem.UI.VirtualMouseInput, Unity.InputSystem, Version=1.11.2.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.InputSystem.UI.VirtualMouseInput, Unity.InputSystem, Version=7.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2402,8 +2013,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: VisualEffect
-        name: UnityEngine.VFX.VisualEffect, UnityEngine.VFXModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.VFX.VisualEffect, UnityEngine.VFXModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2415,8 +2025,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Volume
-        name: UnityEngine.Rendering.Volume, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Rendering.Volume, Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2428,8 +2037,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: WebRequestOverride
-        name: AddressableAssets.DocExampleCode.WebRequestOverride, Unity.Addressables.Editor.Tests.DocExampleCode,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: AddressableAssets.DocExampleCode.WebRequestOverride, Unity.Addressables.DocExampleCode.Editor.Tests, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2441,8 +2049,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: WindZone
-        name: UnityEngine.WindZone, UnityEngine.WindModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.WindZone, UnityEngine.WindModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2456,8 +2063,7 @@ MonoBehaviour:
     - name: Animation
       components:
       - displayName: AimConstraint
-        name: UnityEngine.Animations.AimConstraint, UnityEngine.AnimationModule,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Animations.AimConstraint, UnityEngine.AnimationModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2469,8 +2075,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Animation
-        name: UnityEngine.Animation, UnityEngine.AnimationModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Animation, UnityEngine.AnimationModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2482,8 +2087,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Animator
-        name: UnityEngine.Animator, UnityEngine.AnimationModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Animator, UnityEngine.AnimationModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2495,8 +2099,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: LookAtConstraint
-        name: UnityEngine.Animations.LookAtConstraint, UnityEngine.AnimationModule,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Animations.LookAtConstraint, UnityEngine.AnimationModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2508,8 +2111,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: ParentConstraint
-        name: UnityEngine.Animations.ParentConstraint, UnityEngine.AnimationModule,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Animations.ParentConstraint, UnityEngine.AnimationModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2521,8 +2123,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: PositionConstraint
-        name: UnityEngine.Animations.PositionConstraint, UnityEngine.AnimationModule,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Animations.PositionConstraint, UnityEngine.AnimationModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2534,8 +2135,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: RotationConstraint
-        name: UnityEngine.Animations.RotationConstraint, UnityEngine.AnimationModule,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Animations.RotationConstraint, UnityEngine.AnimationModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2547,8 +2147,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: ScaleConstraint
-        name: UnityEngine.Animations.ScaleConstraint, UnityEngine.AnimationModule,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Animations.ScaleConstraint, UnityEngine.AnimationModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2560,8 +2159,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: TMP_SpriteAnimator
-        name: TMPro.TMP_SpriteAnimator, Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: TMPro.TMP_SpriteAnimator, Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2575,8 +2173,7 @@ MonoBehaviour:
     - name: 2D
       components:
       - displayName: AnchoredJoint2D
-        name: UnityEngine.AnchoredJoint2D, UnityEngine.Physics2DModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.AnchoredJoint2D, UnityEngine.Physics2DModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2588,8 +2185,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: AreaEffector2D
-        name: UnityEngine.AreaEffector2D, UnityEngine.Physics2DModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.AreaEffector2D, UnityEngine.Physics2DModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2601,8 +2197,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: BoxCollider2D
-        name: UnityEngine.BoxCollider2D, UnityEngine.Physics2DModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.BoxCollider2D, UnityEngine.Physics2DModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2614,8 +2209,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: BuoyancyEffector2D
-        name: UnityEngine.BuoyancyEffector2D, UnityEngine.Physics2DModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.BuoyancyEffector2D, UnityEngine.Physics2DModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2627,8 +2221,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: CapsuleCollider2D
-        name: UnityEngine.CapsuleCollider2D, UnityEngine.Physics2DModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.CapsuleCollider2D, UnityEngine.Physics2DModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2640,8 +2233,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: CircleCollider2D
-        name: UnityEngine.CircleCollider2D, UnityEngine.Physics2DModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.CircleCollider2D, UnityEngine.Physics2DModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2653,8 +2245,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Collider2D
-        name: UnityEngine.Collider2D, UnityEngine.Physics2DModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Collider2D, UnityEngine.Physics2DModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2666,8 +2257,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: CompositeCollider2D
-        name: UnityEngine.CompositeCollider2D, UnityEngine.Physics2DModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.CompositeCollider2D, UnityEngine.Physics2DModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2679,8 +2269,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: CompositeShadowCaster2D
-        name: UnityEngine.Rendering.Universal.CompositeShadowCaster2D, Unity.RenderPipelines.Universal.2D.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Rendering.Universal.CompositeShadowCaster2D, Unity.RenderPipelines.Universal.2D.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2692,8 +2281,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: ConstantForce2D
-        name: UnityEngine.ConstantForce2D, UnityEngine.Physics2DModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.ConstantForce2D, UnityEngine.Physics2DModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2705,8 +2293,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: CustomCollider2D
-        name: UnityEngine.CustomCollider2D, UnityEngine.Physics2DModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.CustomCollider2D, UnityEngine.Physics2DModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2718,8 +2305,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: DistanceJoint2D
-        name: UnityEngine.DistanceJoint2D, UnityEngine.Physics2DModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.DistanceJoint2D, UnityEngine.Physics2DModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2731,8 +2317,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: EdgeCollider2D
-        name: UnityEngine.EdgeCollider2D, UnityEngine.Physics2DModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.EdgeCollider2D, UnityEngine.Physics2DModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2744,8 +2329,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Effector2D
-        name: UnityEngine.Effector2D, UnityEngine.Physics2DModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Effector2D, UnityEngine.Physics2DModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2757,8 +2341,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: FixedJoint2D
-        name: UnityEngine.FixedJoint2D, UnityEngine.Physics2DModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.FixedJoint2D, UnityEngine.Physics2DModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2770,8 +2353,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: FrictionJoint2D
-        name: UnityEngine.FrictionJoint2D, UnityEngine.Physics2DModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.FrictionJoint2D, UnityEngine.Physics2DModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2783,8 +2365,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: HingeJoint2D
-        name: UnityEngine.HingeJoint2D, UnityEngine.Physics2DModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.HingeJoint2D, UnityEngine.Physics2DModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2796,8 +2377,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Joint2D
-        name: UnityEngine.Joint2D, UnityEngine.Physics2DModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Joint2D, UnityEngine.Physics2DModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2809,8 +2389,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Light2D
-        name: UnityEngine.Rendering.Universal.Light2D, Unity.RenderPipelines.Universal.2D.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Rendering.Universal.Light2D, Unity.RenderPipelines.Universal.2D.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2822,8 +2401,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Physics2DRaycaster
-        name: UnityEngine.EventSystems.Physics2DRaycaster, UnityEngine.UI, Version=1.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.EventSystems.Physics2DRaycaster, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2835,8 +2413,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: PhysicsUpdateBehaviour2D
-        name: UnityEngine.PhysicsUpdateBehaviour2D, UnityEngine.Physics2DModule,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.PhysicsUpdateBehaviour2D, UnityEngine.Physics2DModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2848,8 +2425,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: PlatformEffector2D
-        name: UnityEngine.PlatformEffector2D, UnityEngine.Physics2DModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.PlatformEffector2D, UnityEngine.Physics2DModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2861,8 +2437,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: PointEffector2D
-        name: UnityEngine.PointEffector2D, UnityEngine.Physics2DModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.PointEffector2D, UnityEngine.Physics2DModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2874,8 +2449,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: PolygonCollider2D
-        name: UnityEngine.PolygonCollider2D, UnityEngine.Physics2DModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.PolygonCollider2D, UnityEngine.Physics2DModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2887,8 +2461,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: RectMask2D
-        name: UnityEngine.UI.RectMask2D, UnityEngine.UI, Version=1.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.UI.RectMask2D, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2900,8 +2473,19 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: RelativeJoint2D
-        name: UnityEngine.RelativeJoint2D, UnityEngine.Physics2DModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.RelativeJoint2D, UnityEngine.Physics2DModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        content:
+          m_Text: 
+          m_Image: {fileID: 0}
+          m_Tooltip: 
+          m_TextWithWhitespace: 
+        shown: 0
+        excluded: 0
+        isBuiltIn: 1
+        script: {fileID: 0}
+        hasToggle: 1
+      - displayName: RenderAs2D
+        name: UnityEngine.RenderAs2D, UnityEngine.RenderAs2DModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2913,8 +2497,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Rigidbody2D
-        name: UnityEngine.Rigidbody2D, UnityEngine.Physics2DModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Rigidbody2D, UnityEngine.Physics2DModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2926,8 +2509,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 0
       - displayName: ShadowCaster2D
-        name: UnityEngine.Rendering.Universal.ShadowCaster2D, Unity.RenderPipelines.Universal.2D.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Rendering.Universal.ShadowCaster2D, Unity.RenderPipelines.Universal.2D.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2939,8 +2521,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: SliderJoint2D
-        name: UnityEngine.SliderJoint2D, UnityEngine.Physics2DModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.SliderJoint2D, UnityEngine.Physics2DModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2952,8 +2533,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: SpringJoint2D
-        name: UnityEngine.SpringJoint2D, UnityEngine.Physics2DModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.SpringJoint2D, UnityEngine.Physics2DModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2965,8 +2545,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: SpriteShapeRenderer
-        name: UnityEngine.U2D.SpriteShapeRenderer, UnityEngine.SpriteShapeModule,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.U2D.SpriteShapeRenderer, UnityEngine.SpriteShapeModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2978,8 +2557,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: SurfaceEffector2D
-        name: UnityEngine.SurfaceEffector2D, UnityEngine.Physics2DModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.SurfaceEffector2D, UnityEngine.Physics2DModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -2991,8 +2569,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: TargetJoint2D
-        name: UnityEngine.TargetJoint2D, UnityEngine.Physics2DModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.TargetJoint2D, UnityEngine.Physics2DModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3004,8 +2581,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: TilemapCollider2D
-        name: UnityEngine.Tilemaps.TilemapCollider2D, UnityEngine.TilemapModule,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Tilemaps.TilemapCollider2D, UnityEngine.TilemapModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3017,8 +2593,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: WheelJoint2D
-        name: UnityEngine.WheelJoint2D, UnityEngine.Physics2DModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.WheelJoint2D, UnityEngine.Physics2DModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3032,8 +2607,7 @@ MonoBehaviour:
     - name: UI
       components:
       - displayName: AspectRatioFitter
-        name: UnityEngine.UI.AspectRatioFitter, UnityEngine.UI, Version=1.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.UI.AspectRatioFitter, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3045,8 +2619,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: BaseInput
-        name: UnityEngine.EventSystems.BaseInput, UnityEngine.UI, Version=1.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.EventSystems.BaseInput, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3058,8 +2631,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: BaseInputOverride
-        name: UnityEngine.InputSystem.UI.BaseInputOverride, Unity.InputSystem, Version=1.11.2.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.InputSystem.UI.BaseInputOverride, Unity.InputSystem, Version=7.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3071,8 +2643,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Behaviour
-        name: UnityEngine.Behaviour, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.Behaviour, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3084,8 +2655,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Button
-        name: UnityEngine.UI.Button, UnityEngine.UI, Version=1.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.UI.Button, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3097,8 +2667,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Canvas
-        name: UnityEngine.Canvas, UnityEngine.UIModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.Canvas, UnityEngine.UIModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3110,8 +2679,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: CanvasGroup
-        name: UnityEngine.CanvasGroup, UnityEngine.UIModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.CanvasGroup, UnityEngine.UIModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3123,8 +2691,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: CanvasScaler
-        name: UnityEngine.UI.CanvasScaler, UnityEngine.UI, Version=1.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.UI.CanvasScaler, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3136,34 +2703,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: ContentSizeFitter
-        name: UnityEngine.UI.ContentSizeFitter, UnityEngine.UI, Version=1.0.0.0,
-          Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerCanvas
-        name: UnityEngine.Rendering.UI.DebugUIHandlerCanvas, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: DebugUIHandlerPersistentCanvas
-        name: UnityEngine.Rendering.UI.DebugUIHandlerPersistentCanvas, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.UI.ContentSizeFitter, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3175,8 +2715,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Dropdown
-        name: UnityEngine.UI.Dropdown, UnityEngine.UI, Version=1.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.UI.Dropdown, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3188,8 +2727,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: EventSystem
-        name: UnityEngine.EventSystems.EventSystem, UnityEngine.UI, Version=1.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.EventSystems.EventSystem, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3201,8 +2739,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: GraphicRaycaster
-        name: UnityEngine.UI.GraphicRaycaster, UnityEngine.UI, Version=1.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.UI.GraphicRaycaster, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3214,8 +2751,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: GridLayoutGroup
-        name: UnityEngine.UI.GridLayoutGroup, UnityEngine.UI, Version=1.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.UI.GridLayoutGroup, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3227,8 +2763,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: HorizontalLayoutGroup
-        name: UnityEngine.UI.HorizontalLayoutGroup, UnityEngine.UI, Version=1.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.UI.HorizontalLayoutGroup, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3240,8 +2775,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Image
-        name: UnityEngine.UI.Image, UnityEngine.UI, Version=1.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.UI.Image, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3253,8 +2787,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: InputField
-        name: UnityEngine.UI.InputField, UnityEngine.UI, Version=1.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.UI.InputField, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3266,8 +2799,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: InputSystemUIInputModule
-        name: UnityEngine.InputSystem.UI.InputSystemUIInputModule, Unity.InputSystem,
-          Version=1.11.2.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.InputSystem.UI.InputSystemUIInputModule, Unity.InputSystem, Version=7.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3279,8 +2811,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: LayoutElement
-        name: UnityEngine.UI.LayoutElement, UnityEngine.UI, Version=1.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.UI.LayoutElement, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3292,8 +2823,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Mask
-        name: UnityEngine.UI.Mask, UnityEngine.UI, Version=1.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.UI.Mask, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3305,8 +2835,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: MonoBehaviour
-        name: UnityEngine.MonoBehaviour, UnityEngine.CoreModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.MonoBehaviour, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3318,8 +2847,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: MultiplayerEventSystem
-        name: UnityEngine.InputSystem.UI.MultiplayerEventSystem, Unity.InputSystem,
-          Version=1.11.2.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.InputSystem.UI.MultiplayerEventSystem, Unity.InputSystem, Version=7.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3331,8 +2859,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Outline
-        name: UnityEngine.UI.Outline, UnityEngine.UI, Version=1.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.UI.Outline, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3344,8 +2871,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: PanelEventHandler
-        name: UnityEngine.UIElements.PanelEventHandler, UnityEngine.UI, Version=1.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.UIElements.PanelEventHandler, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3357,8 +2883,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: PanelRaycaster
-        name: UnityEngine.UIElements.PanelRaycaster, UnityEngine.UI, Version=1.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.UIElements.PanelRaycaster, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3370,8 +2895,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: PhysicsRaycaster
-        name: UnityEngine.EventSystems.PhysicsRaycaster, UnityEngine.UI, Version=1.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.EventSystems.PhysicsRaycaster, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3383,8 +2907,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: PositionAsUV1
-        name: UnityEngine.UI.PositionAsUV1, UnityEngine.UI, Version=1.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.UI.PositionAsUV1, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3396,8 +2919,31 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: RawImage
-        name: UnityEngine.UI.RawImage, UnityEngine.UI, Version=1.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.UI.RawImage, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        content:
+          m_Text: 
+          m_Image: {fileID: 0}
+          m_Tooltip: 
+          m_TextWithWhitespace: 
+        shown: 0
+        excluded: 0
+        isBuiltIn: 1
+        script: {fileID: 0}
+        hasToggle: 1
+      - displayName: RaycastReceiver
+        name: UnityEngine.UI.RaycastReceiver, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        content:
+          m_Text: 
+          m_Image: {fileID: 0}
+          m_Tooltip: 
+          m_TextWithWhitespace: 
+        shown: 0
+        excluded: 0
+        isBuiltIn: 1
+        script: {fileID: 0}
+        hasToggle: 1
+      - displayName: SafeArea
+        name: UnityEngine.UI.SafeArea, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3409,8 +2955,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Scrollbar
-        name: UnityEngine.UI.Scrollbar, UnityEngine.UI, Version=1.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.UI.Scrollbar, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3422,8 +2967,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: ScrollRect
-        name: UnityEngine.UI.ScrollRect, UnityEngine.UI, Version=1.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.UI.ScrollRect, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3435,8 +2979,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Selectable
-        name: UnityEngine.UI.Selectable, UnityEngine.UI, Version=1.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.UI.Selectable, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3448,8 +2991,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Shadow
-        name: UnityEngine.UI.Shadow, UnityEngine.UI, Version=1.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.UI.Shadow, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3461,8 +3003,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Slider
-        name: UnityEngine.UI.Slider, UnityEngine.UI, Version=1.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.UI.Slider, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3474,8 +3015,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: StandaloneInputModule
-        name: UnityEngine.EventSystems.StandaloneInputModule, UnityEngine.UI, Version=1.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.EventSystems.StandaloneInputModule, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3487,8 +3027,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Text
-        name: UnityEngine.UI.Text, UnityEngine.UI, Version=1.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.UI.Text, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3500,8 +3039,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: TextContainer
-        name: TMPro.TextContainer, Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: TMPro.TextContainer, Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3513,8 +3051,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: TMP_Dropdown
-        name: TMPro.TMP_Dropdown, Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: TMPro.TMP_Dropdown, Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3526,8 +3063,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: TMP_InputField
-        name: TMPro.TMP_InputField, Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: TMPro.TMP_InputField, Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3539,8 +3075,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: TMP_SelectionCaret
-        name: TMPro.TMP_SelectionCaret, Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: TMPro.TMP_SelectionCaret, Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3552,8 +3087,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Toggle
-        name: UnityEngine.UI.Toggle, UnityEngine.UI, Version=1.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.UI.Toggle, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3565,21 +3099,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: ToggleGroup
-        name: UnityEngine.UI.ToggleGroup, UnityEngine.UI, Version=1.0.0.0, Culture=neutral,
-          PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: TouchInputModule
-        name: UnityEngine.EventSystems.TouchInputModule, UnityEngine.UI, Version=1.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.UI.ToggleGroup, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3591,21 +3111,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: TrackedDeviceRaycaster
-        name: UnityEngine.InputSystem.UI.TrackedDeviceRaycaster, Unity.InputSystem,
-          Version=1.11.2.0, Culture=neutral, PublicKeyToken=null
-        content:
-          m_Text: 
-          m_Image: {fileID: 0}
-          m_Tooltip: 
-          m_TextWithWhitespace: 
-        shown: 0
-        excluded: 0
-        isBuiltIn: 1
-        script: {fileID: 0}
-        hasToggle: 1
-      - displayName: UIFoldout
-        name: UnityEngine.Rendering.UI.UIFoldout, Unity.RenderPipelines.Core.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.InputSystem.UI.TrackedDeviceRaycaster, Unity.InputSystem, Version=7.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3617,8 +3123,19 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: VerticalLayoutGroup
-        name: UnityEngine.UI.VerticalLayoutGroup, UnityEngine.UI, Version=1.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.UI.VerticalLayoutGroup, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        content:
+          m_Text: 
+          m_Image: {fileID: 0}
+          m_Tooltip: 
+          m_TextWithWhitespace: 
+        shown: 0
+        excluded: 0
+        isBuiltIn: 1
+        script: {fileID: 0}
+        hasToggle: 1
+      - displayName: WorldDocumentRaycaster
+        name: UnityEngine.UIElements.WorldDocumentRaycaster, UnityEngine.UI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3632,8 +3149,7 @@ MonoBehaviour:
     - name: Audio
       components:
       - displayName: AudioBehaviour
-        name: UnityEngine.AudioBehaviour, UnityEngine.AudioModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.AudioBehaviour, UnityEngine.AudioModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3645,8 +3161,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: AudioChorusFilter
-        name: UnityEngine.AudioChorusFilter, UnityEngine.AudioModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.AudioChorusFilter, UnityEngine.AudioModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3658,8 +3173,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: AudioDistortionFilter
-        name: UnityEngine.AudioDistortionFilter, UnityEngine.AudioModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.AudioDistortionFilter, UnityEngine.AudioModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3671,8 +3185,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: AudioEchoFilter
-        name: UnityEngine.AudioEchoFilter, UnityEngine.AudioModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.AudioEchoFilter, UnityEngine.AudioModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3684,8 +3197,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: AudioHighPassFilter
-        name: UnityEngine.AudioHighPassFilter, UnityEngine.AudioModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.AudioHighPassFilter, UnityEngine.AudioModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3697,8 +3209,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: AudioListener
-        name: UnityEngine.AudioListener, UnityEngine.AudioModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.AudioListener, UnityEngine.AudioModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3710,8 +3221,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: AudioLowPassFilter
-        name: UnityEngine.AudioLowPassFilter, UnityEngine.AudioModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.AudioLowPassFilter, UnityEngine.AudioModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3723,8 +3233,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: AudioReverbFilter
-        name: UnityEngine.AudioReverbFilter, UnityEngine.AudioModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.AudioReverbFilter, UnityEngine.AudioModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3736,8 +3245,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: AudioReverbZone
-        name: UnityEngine.AudioReverbZone, UnityEngine.AudioModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.AudioReverbZone, UnityEngine.AudioModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3749,8 +3257,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: AudioSource
-        name: UnityEngine.AudioSource, UnityEngine.AudioModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.AudioSource, UnityEngine.AudioModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3762,8 +3269,19 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: LocalizeAudioClipEvent
-        name: UnityEngine.Localization.Components.LocalizeAudioClipEvent, Unity.Localization,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Localization.Components.LocalizeAudioClipEvent, Unity.Localization, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        content:
+          m_Text: 
+          m_Image: {fileID: 0}
+          m_Tooltip: 
+          m_TextWithWhitespace: 
+        shown: 0
+        excluded: 0
+        isBuiltIn: 1
+        script: {fileID: 0}
+        hasToggle: 1
+      - displayName: LocalizeAudioClipEvent
+        name: Unity.Localization.Components.LocalizeAudioClipEvent, UnityEngine.LocalizationRuntimeModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3775,8 +3293,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: VFXAudioSpectrumBinder
-        name: UnityEngine.VFX.Utility.VFXAudioSpectrumBinder, Unity.VisualEffectGraph.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.VFX.Utility.VFXAudioSpectrumBinder, Unity.VisualEffectGraph.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3790,8 +3307,7 @@ MonoBehaviour:
     - name: Mesh
       components:
       - displayName: BillboardRenderer
-        name: UnityEngine.BillboardRenderer, UnityEngine.CoreModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.BillboardRenderer, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3803,8 +3319,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: CanvasRenderer
-        name: UnityEngine.CanvasRenderer, UnityEngine.UIModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.CanvasRenderer, UnityEngine.UIModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3816,8 +3331,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 0
       - displayName: DisallowSmallMeshCulling
-        name: UnityEngine.Rendering.DisallowSmallMeshCulling, Unity.RenderPipelines.GPUDriven.Runtime,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Rendering.DisallowSmallMeshCulling, Unity.RenderPipelines.GPUDriven.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3829,8 +3343,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: LineRenderer
-        name: UnityEngine.LineRenderer, UnityEngine.CoreModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.LineRenderer, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3842,8 +3355,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: MeshCollider
-        name: UnityEngine.MeshCollider, UnityEngine.PhysicsModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.MeshCollider, UnityEngine.PhysicsModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3855,8 +3367,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: MeshFilter
-        name: UnityEngine.MeshFilter, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.MeshFilter, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3868,8 +3379,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 0
       - displayName: MeshRenderer
-        name: UnityEngine.MeshRenderer, UnityEngine.CoreModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.MeshRenderer, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3881,8 +3391,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: NavMeshAgent
-        name: UnityEngine.AI.NavMeshAgent, UnityEngine.AIModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.AI.NavMeshAgent, UnityEngine.AIModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3894,8 +3403,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: NavMeshLink
-        name: Unity.AI.Navigation.NavMeshLink, Unity.AI.Navigation, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: Unity.AI.Navigation.NavMeshLink, Unity.AI.Navigation, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3907,8 +3415,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: NavMeshModifier
-        name: Unity.AI.Navigation.NavMeshModifier, Unity.AI.Navigation, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: Unity.AI.Navigation.NavMeshModifier, Unity.AI.Navigation, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3920,8 +3427,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: NavMeshModifierVolume
-        name: Unity.AI.Navigation.NavMeshModifierVolume, Unity.AI.Navigation, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: Unity.AI.Navigation.NavMeshModifierVolume, Unity.AI.Navigation, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3933,8 +3439,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: NavMeshObstacle
-        name: UnityEngine.AI.NavMeshObstacle, UnityEngine.AIModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.AI.NavMeshObstacle, UnityEngine.AIModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3946,8 +3451,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: NavMeshSurface
-        name: Unity.AI.Navigation.NavMeshSurface, Unity.AI.Navigation, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: Unity.AI.Navigation.NavMeshSurface, Unity.AI.Navigation, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3959,8 +3463,19 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: OffMeshLink
-        name: UnityEngine.AI.OffMeshLink, UnityEngine.AIModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.AI.OffMeshLink, UnityEngine.AIModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        content:
+          m_Text: 
+          m_Image: {fileID: 0}
+          m_Tooltip: 
+          m_TextWithWhitespace: 
+        shown: 0
+        excluded: 0
+        isBuiltIn: 1
+        script: {fileID: 0}
+        hasToggle: 1
+      - displayName: PanelRenderer
+        name: UnityEngine.UIElements.PanelRenderer, UnityEngine.UIElementsModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3972,8 +3487,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: ParticleSystemRenderer
-        name: UnityEngine.ParticleSystemRenderer, UnityEngine.ParticleSystemModule,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.ParticleSystemRenderer, UnityEngine.ParticleSystemModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3985,8 +3499,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: Renderer
-        name: UnityEngine.Renderer, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.Renderer, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -3998,8 +3511,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: SkinnedMeshRenderer
-        name: UnityEngine.SkinnedMeshRenderer, UnityEngine.CoreModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.SkinnedMeshRenderer, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -4011,8 +3523,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: SpriteRenderer
-        name: UnityEngine.SpriteRenderer, UnityEngine.CoreModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.SpriteRenderer, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -4024,8 +3535,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: TestResultRendererCallback
-        name: UnityEngine.TestTools.TestRunner.Callbacks.TestResultRendererCallback,
-          UnityEngine.TestRunner, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.TestTools.TestRunner.Callbacks.TestResultRendererCallback, UnityEngine.TestRunner, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -4037,8 +3547,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: TextMesh
-        name: UnityEngine.TextMesh, UnityEngine.TextRenderingModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.TextMesh, UnityEngine.TextRenderingModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -4050,8 +3559,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 0
       - displayName: TextMeshPro
-        name: TMPro.TextMeshPro, Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: TMPro.TextMeshPro, Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -4063,8 +3571,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: TextMeshProUGUI
-        name: TMPro.TextMeshProUGUI, Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: TMPro.TextMeshProUGUI, Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -4076,8 +3583,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: TilemapRenderer
-        name: UnityEngine.Tilemaps.TilemapRenderer, UnityEngine.TilemapModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Tilemaps.TilemapRenderer, UnityEngine.TilemapModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -4089,8 +3595,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: TMP_SubMesh
-        name: TMPro.TMP_SubMesh, Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: TMPro.TMP_SubMesh, Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -4102,8 +3607,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: TMP_SubMeshUI
-        name: TMPro.TMP_SubMeshUI, Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: TMPro.TMP_SubMeshUI, Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -4115,8 +3619,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: TrailRenderer
-        name: UnityEngine.TrailRenderer, UnityEngine.CoreModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.TrailRenderer, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -4128,8 +3631,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: UIRenderer
-        name: UnityEngine.UIElements.UIRenderer, UnityEngine.UIElementsModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.UIElements.UIRenderer, UnityEngine.UIElementsModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -4141,8 +3643,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: VFXRenderer
-        name: UnityEngine.VFX.VFXRenderer, UnityEngine.VFXModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.VFX.VFXRenderer, UnityEngine.VFXModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -4156,8 +3657,7 @@ MonoBehaviour:
     - name: Physics
       components:
       - displayName: BoxCollider
-        name: UnityEngine.BoxCollider, UnityEngine.PhysicsModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.BoxCollider, UnityEngine.PhysicsModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -4169,8 +3669,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: CapsuleCollider
-        name: UnityEngine.CapsuleCollider, UnityEngine.PhysicsModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.CapsuleCollider, UnityEngine.PhysicsModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -4182,8 +3681,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: CharacterJoint
-        name: UnityEngine.CharacterJoint, UnityEngine.PhysicsModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.CharacterJoint, UnityEngine.PhysicsModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -4195,8 +3693,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 0
       - displayName: Collider
-        name: UnityEngine.Collider, UnityEngine.PhysicsModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.Collider, UnityEngine.PhysicsModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -4208,8 +3705,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: ConfigurableJoint
-        name: UnityEngine.ConfigurableJoint, UnityEngine.PhysicsModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.ConfigurableJoint, UnityEngine.PhysicsModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -4221,8 +3717,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 0
       - displayName: FixedJoint
-        name: UnityEngine.FixedJoint, UnityEngine.PhysicsModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.FixedJoint, UnityEngine.PhysicsModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -4234,8 +3729,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 0
       - displayName: HingeJoint
-        name: UnityEngine.HingeJoint, UnityEngine.PhysicsModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.HingeJoint, UnityEngine.PhysicsModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -4247,8 +3741,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 0
       - displayName: Joint
-        name: UnityEngine.Joint, UnityEngine.PhysicsModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+        name: UnityEngine.Joint, UnityEngine.PhysicsModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -4260,8 +3753,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 0
       - displayName: Rigidbody
-        name: UnityEngine.Rigidbody, UnityEngine.PhysicsModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.Rigidbody, UnityEngine.PhysicsModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -4273,8 +3765,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 0
       - displayName: SphereCollider
-        name: UnityEngine.SphereCollider, UnityEngine.PhysicsModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.SphereCollider, UnityEngine.PhysicsModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -4286,8 +3777,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: SpringJoint
-        name: UnityEngine.SpringJoint, UnityEngine.PhysicsModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.SpringJoint, UnityEngine.PhysicsModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -4299,8 +3789,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 0
       - displayName: TerrainCollider
-        name: UnityEngine.TerrainCollider, UnityEngine.TerrainPhysicsModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.TerrainCollider, UnityEngine.TerrainPhysicsModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -4312,8 +3801,7 @@ MonoBehaviour:
         script: {fileID: 0}
         hasToggle: 1
       - displayName: WheelCollider
-        name: UnityEngine.WheelCollider, UnityEngine.VehiclesModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: UnityEngine.WheelCollider, UnityEngine.VehiclesModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: 
           m_Image: {fileID: 0}
@@ -4329,8 +3817,7 @@ MonoBehaviour:
       name: All
       components:
       - displayName: GameManager
-        name: Assets.Scripts.Core.GameManager, Assembly-CSharp, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: Assets.Scripts.Core.GameManager, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: GameManager
           m_Image: {fileID: -8204150473280056172, guid: 0000000000000000d000000000000000, type: 0}
@@ -4342,8 +3829,7 @@ MonoBehaviour:
         script: {fileID: 11500000, guid: a26ad2bf96c7b5218b61704d0d30da74, type: 3}
         hasToggle: 1
       - displayName: TimeScaleManager
-        name: Assets.Scripts.TimeScale.TimeScaleManager, Assembly-CSharp, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: Assets.Scripts.TimeScale.TimeScaleManager, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: TimeScaleManager
           m_Image: {fileID: -8204150473280056172, guid: 0000000000000000d000000000000000, type: 0}
@@ -4355,8 +3841,7 @@ MonoBehaviour:
         script: {fileID: 11500000, guid: 3663f40409fa1bfce992b6a904226549, type: 3}
         hasToggle: 1
       - displayName: ItemManager
-        name: Assets.Scripts.Items.ItemManager, Assembly-CSharp, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: Assets.Scripts.Items.ItemManager, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: ItemManager
           m_Image: {fileID: -8204150473280056172, guid: 0000000000000000d000000000000000, type: 0}
@@ -4368,8 +3853,7 @@ MonoBehaviour:
         script: {fileID: 11500000, guid: 5934404aa36258f25af6ebc20a35429c, type: 3}
         hasToggle: 1
       - displayName: SettingsManager
-        name: Assets.Scripts.Core.SettingsManager, Assembly-CSharp, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: Assets.Scripts.Core.SettingsManager, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: SettingsManager
           m_Image: {fileID: -8204150473280056172, guid: 0000000000000000d000000000000000, type: 0}
@@ -4381,8 +3865,7 @@ MonoBehaviour:
         script: {fileID: 11500000, guid: fabaf466d2d068bd2ae4809bb57cb62c, type: 3}
         hasToggle: 1
       - displayName: PlaySceneManager
-        name: Assets.Scripts.Core.PlaySceneManager, Assembly-CSharp, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: Assets.Scripts.Core.PlaySceneManager, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: PlaySceneManager
           m_Image: {fileID: -8204150473280056172, guid: 0000000000000000d000000000000000, type: 0}
@@ -4394,8 +3877,7 @@ MonoBehaviour:
         script: {fileID: 11500000, guid: f66c77d53b1e4e7799bfea4f99fe39cf, type: 3}
         hasToggle: 1
       - displayName: CameraManager
-        name: Assets.Scripts.Player.Camera.CameraManager, Assembly-CSharp, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: Assets.Scripts.Player.Camera.CameraManager, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: CameraManager
           m_Image: {fileID: -8204150473280056172, guid: 0000000000000000d000000000000000, type: 0}
@@ -4407,8 +3889,7 @@ MonoBehaviour:
         script: {fileID: 11500000, guid: 0d83d5f9af484a97a3075873641402f3, type: 3}
         hasToggle: 1
       - displayName: ExplosionManagerScript
-        name: Assets.Scripts.Fruits.ExplosionManagerScript, Assembly-CSharp, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: Assets.Scripts.Fruits.ExplosionManagerScript, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: ExplosionManagerScript
           m_Image: {fileID: -8204150473280056172, guid: 0000000000000000d000000000000000, type: 0}
@@ -4420,8 +3901,7 @@ MonoBehaviour:
         script: {fileID: 11500000, guid: 1885c05f0bce495e82b16ed339d20050, type: 3}
         hasToggle: 1
       - displayName: CameraHandlerScript
-        name: Assets.Scripts.Player.Camera.CameraHandlerScript, Assembly-CSharp,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        name: Assets.Scripts.Player.Camera.CameraHandlerScript, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: CameraHandlerScript
           m_Image: {fileID: -8204150473280056172, guid: 0000000000000000d000000000000000, type: 0}
@@ -4433,8 +3913,7 @@ MonoBehaviour:
         script: {fileID: 11500000, guid: a5f29703eec8acd9cb5e8f84f5a4edb0, type: 3}
         hasToggle: 1
       - displayName: PlayerScript
-        name: Assets.Scripts.Player.PlayerScript, Assembly-CSharp, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
+        name: Assets.Scripts.Player.PlayerScript, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         content:
           m_Text: PlayerScript
           m_Image: {fileID: -8204150473280056172, guid: 0000000000000000d000000000000000, type: 0}
@@ -4445,5 +3924,5 @@ MonoBehaviour:
         isBuiltIn: 0
         script: {fileID: 11500000, guid: e731a6ac9301794c4865bae41e743069, type: 3}
         hasToggle: 1
-    unityVersion: 6000.0.34f1
-    unityCount: 309
+    unityVersion: 7000.0.0a23
+    unityCount: 289
